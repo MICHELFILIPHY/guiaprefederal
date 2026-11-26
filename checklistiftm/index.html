@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist de Estudos — IFTM (2014–2026)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #16202a;
+      --muted: #5c6b7a;
+      --border: #dfe6ee;
+      --primary: #0f52ba;
+      --primary-dark: #09377e;
+      --accent: #00897b;
+      --ok-bg: #e6f7ed;
+      --ok-text: #136f3a;
+      --ok-border: #8ad4a8;
+      --part-bg: #fff8e6;
+      --part-text: #8a5a00;
+      --part-border: #f2cb6b;
+      --no-bg: #fdecec;
+      --no-text: #9e1c1c;
+      --no-border: #f29b9b;
+      --high-bg: #e8f0fe;
+      --high-text: #174ea6;
+      --med-bg: #e0f2f1;
+      --med-text: #00695c;
+      --low-bg: #f1f3f4;
+      --low-text: #4a5568;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 32, 58, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #09377e 0%, #0f52ba 55%, #00897b 100%);
+      color: #fff;
+      padding: 28px 20px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    .notice-banner {
+      background: #fff8e6;
+      border: 1px solid #f2cb6b;
+      color: #664300;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-top: -16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .notice-banner strong {
+      color: #4d3200;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .stat-card .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .stat-card.ok .value { color: var(--ok-text); }
+    .stat-card.part .value { color: var(--part-text); }
+    .stat-card.no .value { color: var(--no-text); }
+
+    .progress-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-bar-bg {
+      height: 12px;
+      background: #e9eef5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      display: flex;
+    }
+
+    .bar-ok { background: #1e9e52; transition: width 0.25s ease; }
+    .bar-part { background: #eab308; transition: width 0.25s ease; }
+
+    .controls-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input[type="text"] {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="text"] {
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .add-topic-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .subject-section {
+      margin-bottom: 24px;
+    }
+
+    .subject-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: #eaf0f8;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+    }
+
+    .subject-header h2 {
+      font-size: 1.15rem;
+    }
+
+    .subject-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .topic-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .topic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(15, 32, 58, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topic-info {
+      flex: 1 1 420px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-alta { background: var(--high-bg); color: var(--high-text); }
+    .badge-media { background: var(--med-bg); color: var(--med-text); }
+    .badge-baixa { background: var(--low-bg); color: var(--low-text); }
+    .badge-novo { background: #fef3c7; color: #92400e; }
+    .badge-custom { background: #ede9fe; color: #5b21b6; }
+    .badge-ifmt { background: #e0e7ff; color: #3730a3; }
+
+    .topic-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+
+    .topic-detail {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .status-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .status-btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .status-btn[data-status="entendi"].active {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .status-btn[data-status="parcial"].active {
+      background: var(--part-bg);
+      color: var(--part-text);
+      border-color: var(--part-border);
+    }
+
+    .status-btn[data-status="nao_entendi"].active {
+      background: var(--no-bg);
+      color: var(--no-text);
+      border-color: var(--no-border);
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .delete-btn:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    @media print {
+      header, .controls-panel, .delete-btn, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .topic-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Checklist Interativo de Estudos — IFTM</h1>
+      <p>Organize sua revisão por disciplina e prioridade, marque seu domínio em cada tópico e monte seu checklist personalizado.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice-banner">
+      <strong>Nota metodológica sobre o banco analisado:</strong> Este checklist reúne os tópicos mapeados nas provas disponíveis no pacote (<strong>IFTM:</strong> 2014, 2015, 2020, 2023 e trecho de 2025; <strong>IFMT:</strong> 2017, 2018 e 2019, sinalizados com tag <em>IFMT</em> para você filtrar se quiser focar apenas no IFTM). O arquivo <em>prova 2016.pdf</em> não pôde ser aberto na análise e <em>2026</em> aguarda o caderno completo.
+    </div>
+
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="label">Total de Tópicos</div>
+        <div class="value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card ok">
+        <div class="label">Entendi</div>
+        <div class="value" id="statOk">0</div>
+      </div>
+      <div class="stat-card part">
+        <div class="label">Entendi Parcialmente</div>
+        <div class="value" id="statPart">0</div>
+      </div>
+      <div class="stat-card no">
+        <div class="label">Não Entendi Ainda</div>
+        <div class="value" id="statNo">0</div>
+      </div>
+    </section>
+
+    <section class="progress-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <strong>Progresso de Domínio (Entendi + Parcial)</strong>
+        <span id="progressText" style="font-weight:700; color:var(--primary);">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="bar-ok" id="barOk" style="width:0%"></div>
+        <div class="bar-part" id="barPart" style="width:0%"></div>
+      </div>
+    </section>
+
+    <section class="controls-panel">
+      <div class="filters-row">
+        <div class="filter-group">
+          <select id="filterSubject" aria-label="Filtrar por disciplina">
+            <option value="TODAS">Todas as disciplinas</option>
+            <option value="Língua Portuguesa">Língua Portuguesa</option>
+            <option value="Matemática">Matemática</option>
+            <option value="Ciências">Ciências (Biologia, Física e Química)</option>
+            <option value="História">História</option>
+            <option value="Geografia">Geografia</option>
+          </select>
+
+          <select id="filterPriority" aria-label="Filtrar por prioridade">
+            <option value="TODAS">Todas as prioridades</option>
+            <option value="Alta">Prioridade Alta</option>
+            <option value="Média">Prioridade Média</option>
+            <option value="Baixa">Prioridade Baixa</option>
+          </select>
+
+          <select id="filterStatus" aria-label="Filtrar por status">
+            <option value="TODOS">Todos os status</option>
+            <option value="nao_entendi">Não entendi ainda</option>
+            <option value="parcial">Entendi parcialmente</option>
+            <option value="entendi">Entendi</option>
+          </select>
+
+          <select id="filterOrigin" aria-label="Filtrar por origem das provas">
+            <option value="TODAS">Todas as provas (IFTM + IFMT)</option>
+            <option value="IFTM">Apenas provas IFTM</option>
+          </select>
+        </div>
+
+        <div class="filter-group no-print">
+          <button class="btn btn-outline" onclick="window.print()">Imprimir / Salvar PDF</button>
+          <button class="btn btn-danger" onclick="resetProgress()">Limpar marcações</button>
+        </div>
+      </div>
+
+      <form class="add-topic-form" id="addTopicForm">
+        <select id="newSubject" required>
+          <option value="Língua Portuguesa">Língua Portuguesa</option>
+          <option value="Matemática">Matemática</option>
+          <option value="Ciências">Ciências</option>
+          <option value="História">História</option>
+          <option value="Geografia">Geografia</option>
+        </select>
+        <select id="newPriority">
+          <option value="Alta">Prioridade Alta</option>
+          <option value="Média" selected>Prioridade Média</option>
+          <option value="Baixa">Prioridade Baixa</option>
+        </select>
+        <input type="text" id="newTitle" placeholder="Criar meu próprio tópico de estudo (ex.: Concordância nominal, Logaritmos...)" required />
+        <input type="text" id="newDetail" placeholder="Observação ou questões de referência (opcional)" />
+        <button type="submit" class="btn btn-primary">+ Adicionar ao meu checklist</button>
+      </form>
+    </section>
+
+    <div id="checklistContainer"></div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "guia_pre_federal_iftm_checklist_v1";
+
+    const DEFAULT_TOPICS = [
+      // LÍNGUA PORTUGUESA
+      { id: "lp-1", subject: "Língua Portuguesa", priority: "Alta", isNew: false, hasIfmtOnly: false, title: "Leitura, Interpretação, Intenção Comunicativa e Gêneros Textuais", detail: "Artigo, crônica, resenha, tirinha, charge, propaganda e miniconto — IFTM 2014 Q02–Q03; 2015 Q01; 2020 Q01–Q04; 2023 Q01–Q03; 2025 Q01, Q05 (+ IFMT 2017, 2018, 2019)" },
+      { id: "lp-2", subject: "Língua Portuguesa", priority: "Alta", isNew: true, hasIfmtOnly: false, title: "Formação de Palavras, Pontuação, Ortografia e Emprego dos Porquês", detail: "Composição/derivação, crase, acentuação, vírgula/exclamação e por que/porquê/coser/cozer — IFTM 2014 Q01; 2015 Q05–Q06, Q09; 2025 Q07–Q09 (+ IFMT 2017, 2018, 2019)" },
+      { id: "lp-3", subject: "Língua Portuguesa", priority: "Média", isNew: false, hasIfmtOnly: false, title: "Semântica, Figuras de Linguagem, Conotação e Variação Linguística", detail: "Sinonímia, antonímia, ironia, eufemismo, metáfora, ambiguidade e norma culta x coloquial — IFTM 2014 Q04, Q06, Q08, Q10; 2015 Q03, Q07–Q08, Q10; 2023 Q03, Q05–Q06 (+ IFMT)" },
+      { id: "lp-4", subject: "Língua Portuguesa", priority: "Média", isNew: false, hasIfmtOnly: false, title: "Coesão Textual, Conectivos e Relações Lógico-Discursivas", detail: "Retomada pronominal/anafórica, adversidade, concessão, comparação e valores do 'e' — IFTM 2014 Q05, Q08; 2015 Q02, Q04; 2020 Q05; 2023 Q04 (+ IFMT)" },
+      { id: "lp-5", subject: "Língua Portuguesa", priority: "Média", isNew: false, hasIfmtOnly: false, title: "Morfologia, Classes de Palavras, Verbos e Concordância", detail: "Tempos/modos verbais, substantivo x adjetivo, advérbio e concordância (haver/existir/ter) — IFTM 2014 Q07, Q09; 2025 Q02–Q04, Q06 (+ IFMT)" },
+      { id: "lp-6", subject: "Língua Portuguesa", priority: "Baixa", isNew: true, hasIfmtOnly: true, title: "Análise Sintática e Classificação de Orações", detail: "Sujeito, predicado nominal, funções sintáticas e orações — Referência IFMT 2017 Q10, Q12, Q25; 2019 Q07" },
+
+      // MATEMÁTICA
+      { id: "mat-1", subject: "Matemática", priority: "Alta", isNew: false, hasIfmtOnly: false, title: "Geometria Plana: Áreas, Perímetros, Ângulos e Circunferência", detail: "Triângulos, trapézios, retângulos, coroa circular, setores e semelhança — IFTM 2014 Q13, Q19–Q20; 2015 Q11, Q13, Q15; 2020 Q07, Q09, Q11; 2023 Q11; 2025 Q11–Q13, Q16 (+ IFMT)" },
+      { id: "mat-2", subject: "Matemática", priority: "Alta", isNew: true, hasIfmtOnly: false, title: "Geometria Espacial, Volume e Conversão de Unidades (SI / Litros)", detail: "Paralelepípedo/bloco retangular, m³ para litros e medidas — IFTM 2020 Q10; 2023 Q08, Q10; 2025 Q10 (+ IFMT 2017, 2018, 2019)" },
+      { id: "mat-3", subject: "Matemática", priority: "Alta", isNew: false, hasIfmtOnly: false, title: "Equações, Sistemas, Funções/Tarifas e Álgebra", detail: "Equações do 1º e 2º graus, sistemas, funções por faixas e relações numéricas — IFTM 2014 Q12, Q14–Q15; 2015 Q12, Q14 (+ IFMT 2017, 2018, 2019)" },
+      { id: "mat-4", subject: "Matemática", priority: "Média", isNew: false, hasIfmtOnly: false, title: "Porcentagem, Frações, Proporcionalidade e Fórmulas", detail: "Descontos, diluição/porcentagem, frações de quantidades e cálculo por fórmula (IMC) — IFTM 2015 Q20; 2023 Q08–Q09; 2025 Q18 (+ IFMT)" },
+      { id: "mat-5", subject: "Matemática", priority: "Média", isNew: false, hasIfmtOnly: false, title: "Estatística, Gráficos, Médias, Probabilidade e Combinatória", detail: "Média aritmética, leitura de gráficos, princípio multiplicativo e probabilidade — IFTM 2014 Q16–Q17; 2015 Q17–Q19; 2020 Q08; 2023 Q07; 2025 Q17 (+ IFMT)" },
+      { id: "mat-6", subject: "Matemática", priority: "Média", isNew: true, hasIfmtOnly: false, title: "Sequências Lógicas, Padrões, MMC e Operações Aritméticas", detail: "Sequências de palitos/figuras, MMC, restos, tempos e números inteiros — IFTM 2014 Q11, Q18; 2015 Q16; 2020 Q12; 2023 Q12; 2025 Q14–Q15 (+ IFMT 2017, 2019)" },
+
+      // CIÊNCIAS (BIOLOGIA, FÍSICA E QUÍMICA)
+      { id: "cie-1", subject: "Ciências", priority: "Alta", isNew: false, hasIfmtOnly: false, title: "Biologia: Ecologia, Cadeias Alimentares, Classificação e Divisão Celular", detail: "Sucessão ecológica, níveis tróficos, cinco reinos e mitose — IFTM 2014 Q38, Q44; 2015 Q37, Q39–Q40; 2020 Q25; 2023 Q17; 2025 Q20, Q22" },
+      { id: "cie-2", subject: "Ciências", priority: "Alta", isNew: false, hasIfmtOnly: false, title: "Física: Mecânica (Leis de Newton), Termologia, Eletricidade e Ondas", detail: "Massa/aceleração, MRU, calor específico, circuitos elétricos, som e consumo em kWh — IFTM 2014 Q39–Q43; 2015 Q41–Q43; 2020 Q27–Q28; 2023 Q14" },
+      { id: "cie-3", subject: "Ciências", priority: "Alta", isNew: false, hasIfmtOnly: false, title: "Química: Estados Físicos, Misturas, Ligações, Leis Ponderais e Ar", detail: "Fusão/ebulição, separação de misturas, tabela periódica, Lavoisier/Proust e atmosfera — IFTM 2014 Q44; 2015 Q44; 2020 Q29–Q30; 2023 Q15, Q18; 2025 Q19, Q21" },
+      { id: "cie-4", subject: "Ciências", priority: "Média", isNew: true, hasIfmtOnly: false, title: "Saúde, Microbiologia, Vacinas, Radiações e Fisiologia", detail: "Vírus (HIV/mpox), bactérias, fungos, imunização, radiação ionizante e gases respiratórios — IFTM 2014 Q45; 2015 Q38; 2020 Q26; 2023 Q16, Q25–Q26; 2025 Q01" },
+      { id: "cie-5", subject: "Ciências", priority: "Baixa", isNew: false, hasIfmtOnly: false, title: "Estrutura Atômica, Íons e Fontes de Energia", detail: "Prótons, elétrons, número de massa e matriz energética — IFTM 2014 Q45; 2015 Q45; 2023 Q13" },
+
+      // HISTÓRIA
+      { id: "his-1", subject: "História", priority: "Alta", isNew: false, hasIfmtOnly: false, title: "Brasil República: Era Vargas, Ditadura Militar, Redemocratização e Plano Real", detail: "Estado Novo, DIP, governo Médici, Diretas Já, caras-pintadas, Plano Real e Primeira República — IFTM 2014 Q32–Q33, Q37; 2015 Q27–Q28; 2023 Q19, Q23; 2025 Q25" },
+      { id: "his-2", subject: "História", priority: "Alta", isNew: false, hasIfmtOnly: false, title: "Brasil Colônia e Império: Capitanias, Escravidão, Povos Indígenas e Independência", detail: "Capitanias hereditárias, escravidão, povos indígenas, independência, família e cidadania — IFTM 2014 Q31, Q36; 2015 Q24–Q25; 2020 Q15–Q18; 2025 Q24" },
+      { id: "his-3", subject: "História", priority: "Média", isNew: true, hasIfmtOnly: false, title: "História Contemporânea e Mundial: Guerra Fria, Revoluções e Globalização", detail: "Guerra Fria, Muro de Berlim, Revolução Francesa/Industrial, Iluminismo e neoliberalismo — IFTM 2014 Q30; 2015 Q21, Q23; 2020 Q13–Q14; 2023 Q20–Q22; 2025 Q23, Q26" },
+      { id: "his-4", subject: "História", priority: "Média", isNew: false, hasIfmtOnly: false, title: "Antiguidade, Idade Média e Renascimento", detail: "Servidão feudal, Roma Antiga ('pão e circo'), fenícios/escrita e Renascimento — IFTM 2014 Q29, Q34–Q35; 2015 Q22, Q26; 2025 Q23, Q26" },
+
+      // GEOGRAFIA
+      { id: "geo-1", subject: "Geografia", priority: "Alta", isNew: false, hasIfmtOnly: false, title: "Cartografia, Escala Cartográfica, Fusos Horários e Projeções", detail: "Escala numérica, fusos/horário de verão, coordenadas, orientação e projeção azimutal — IFTM 2014 Q21, Q24, Q28; 2015 Q33–Q35; 2020 Q20, Q23; 2023 Q30; 2025 Q29" },
+      { id: "geo-2", subject: "Geografia", priority: "Alta", isNew: false, hasIfmtOnly: false, title: "Climas, Biomas Brasileiros, Hidrografia e Recursos Energéticos", detail: "Climas, Caatinga, Mata Atlântica, bacias hidrográficas, pré-sal e energias renováveis — IFTM 2014 Q22–Q23, Q27; 2015 Q29, Q31–Q32, Q36; 2020 Q21, Q24; 2023 Q29; 2025 Q30" },
+      { id: "geo-3", subject: "Geografia", priority: "Média", isNew: true, hasIfmtOnly: false, title: "Geopolítica, Organizações Internacionais, Questões Ambientais e Urbanização", detail: "Aquecimento global, Estocolmo/1972, derramamento de óleo, ONU/OTAN, África, curdos e urbanização — IFTM 2014 Q25–Q26; 2015 Q30; 2020 Q19, Q22; 2023 Q25–Q28; 2025 Q27–Q28" }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { statuses: {}, customTopics: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          statuses: parsed.statuses || {},
+          customTopics: parsed.customTopics || []
+        };
+      } catch {
+        return { statuses: {}, customTopics: [] };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getAllTopics() {
+      return [...DEFAULT_TOPICS, ...state.customTopics];
+    }
+
+    function setStatus(id, status) {
+      if (state.statuses[id] === status) {
+        delete state.statuses[id];
+      } else {
+        state.statuses[id] = status;
+      }
+      saveState();
+      render();
+    }
+
+    function deleteCustomTopic(id) {
+      state.customTopics = state.customTopics.filter((t) => t.id !== id);
+      delete state.statuses[id];
+      saveState();
+      render();
+    }
+
+    function resetProgress() {
+      if (confirm("Deseja apagar todas as marcações de status (Entendi / Parcial / Não entendi)?")) {
+        state.statuses = {};
+        saveState();
+        render();
+      }
+    }
+
+    document.getElementById("addTopicForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const subject = document.getElementById("newSubject").value;
+      const priority = document.getElementById("newPriority").value;
+      const title = document.getElementById("newTitle").value.trim();
+      const detail = document.getElementById("newDetail").value.trim() || "Tópico adicionado pelo estudante.";
+
+      if (!title) return;
+
+      const id = "custom-" + Date.now();
+      state.customTopics.push({
+        id,
+        subject,
+        priority,
+        isNew: false,
+        isCustom: true,
+        hasIfmtOnly: false,
+        title,
+        detail
+      });
+      state.statuses[id] = "nao_entendi";
+      saveState();
+
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newDetail").value = "";
+      render();
+    });
+
+    ["filterSubject", "filterPriority", "filterStatus", "filterOrigin"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    function updateStats(topics) {
+      const total = topics.length;
+      let ok = 0, part = 0, no = 0;
+
+      topics.forEach((t) => {
+        const st = state.statuses[t.id];
+        if (st === "entendi") ok++;
+        else if (st === "parcial") part++;
+        else if (st === "nao_entendi") no++;
+      });
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statOk").textContent = ok;
+      document.getElementById("statPart").textContent = part;
+      document.getElementById("statNo").textContent = no;
+
+      const okPct = total ? (ok / total) * 100 : 0;
+      const partPct = total ? (part / total) * 100 : 0;
+      const combinedPct = total ? Math.round(((ok + part * 0.5) / total) * 100) : 0;
+
+      document.getElementById("barOk").style.width = `${okPct}%`;
+      document.getElementById("barPart").style.width = `${partPct}%`;
+      document.getElementById("progressText").textContent = `${combinedPct}% de avanço ponderado`;
+    }
+
+    function render() {
+      const subjectFilter = document.getElementById("filterSubject").value;
+      const priorityFilter = document.getElementById("filterPriority").value;
+      const statusFilter = document.getElementById("filterStatus").value;
+      const originFilter = document.getElementById("filterOrigin").value;
+
+      const allTopics = getAllTopics();
+      updateStats(allTopics);
+
+      const filtered = allTopics.filter((t) => {
+        if (subjectFilter !== "TODAS" && t.subject !== subjectFilter) return false;
+        if (priorityFilter !== "TODAS" && t.priority !== priorityFilter) return false;
+        if (originFilter === "IFTM" && t.hasIfmtOnly) return false;
+
+        const st = state.statuses[t.id] || "sem_marcacao";
+        if (statusFilter !== "TODOS" && st !== statusFilter) return false;
+        return true;
+      });
+
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = "";
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="progress-wrap"><p style="color:var(--muted);">Nenhum tópico corresponde aos filtros selecionados.</p></div>`;
+        return;
+      }
+
+      const subjectsOrder = ["Língua Portuguesa", "Matemática", "Ciências", "História", "Geografia"];
+      const activeSubjects = subjectFilter === "TODAS" ? subjectsOrder : [subjectFilter];
+
+      activeSubjects.forEach((subj) => {
+        const subjTopics = filtered.filter((t) => t.subject === subj);
+        if (subjTopics.length === 0) return;
+
+        const okCount = subjTopics.filter((t) => state.statuses[t.id] === "entendi").length;
+
+        const section = document.createElement("section");
+        section.className = "subject-section";
+
+        section.innerHTML = `
+          <div class="subject-header">
+            <h2>${subj}</h2>
+            <span class="subject-meta">${okCount}/${subjTopics.length} marcados como "Entendi"</span>
+          </div>
+          <div class="topic-list"></div>
+        `;
+
+        const listEl = section.querySelector(".topic-list");
+
+        subjTopics.forEach((t) => {
+          const currentStatus = state.statuses[t.id] || "";
+          const prioClass = t.priority === "Alta" ? "badge-alta" : t.priority === "Média" ? "badge-media" : "badge-baixa";
+
+          const card = document.createElement("div");
+          card.className = "topic-card";
+
+          card.innerHTML = `
+            <div class="topic-info">
+              <div class="badges">
+                <span class="badge ${prioClass}">Prioridade ${t.priority}</span>
+                ${t.isNew ? `<span class="badge badge-novo">Novo / Desmembrado</span>` : ""}
+                ${t.hasIfmtOnly ? `<span class="badge badge-ifmt">Ref. IFMT</span>` : ""}
+                ${t.isCustom ? `<span class="badge badge-custom">Meu Tópico</span>` : ""}
+              </div>
+              <div class="topic-title">${escapeHtml(t.title)}</div>
+              <div class="topic-detail">${escapeHtml(t.detail)}</div>
+            </div>
+            <div class="status-buttons">
+              <button class="status-btn ${currentStatus === "entendi" ? "active" : ""}" data-status="entendi" onclick="setStatus('${t.id}', 'entendi')">✓ Entendi</button>
+              <button class="status-btn ${currentStatus === "parcial" ? "active" : ""}" data-status="parcial" onclick="setStatus('${t.id}', 'parcial')">◐ Parcialmente</button>
+              <button class="status-btn ${currentStatus === "nao_entendi" ? "active" : ""}" data-status="nao_entendi" onclick="setStatus('${t.id}', 'nao_entendi')">✕ Não entendi ainda</button>
+              ${t.isCustom ? `<button class="delete-btn" title="Remover tópico" onclick="deleteCustomTopic('${t.id}')">🗑</button>` : ""}
+            </div>
+          `;
+
+          listEl.appendChild(card);
+        });
+
+        container.appendChild(section);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    render();
+  </script>
+</body>
+</html>
